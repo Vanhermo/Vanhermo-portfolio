@@ -11,11 +11,11 @@ function Highlights() {
 
   return (
     <section className="px-6 md:px-20 py-16 bg-cream">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
+      <div className="stagger grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
         {stats.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
-            className="last:col-span-2 md:last:col-span-1 bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-2xl p-5 hover:-translate-y-1 hover:shadow-md transition-all duration-300"
+            className="last:col-span-2 md:last:col-span-1 spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-2xl p-5 hover:-translate-y-1 hover:shadow-md transition-all duration-300"
           >
             <Icon className="text-rose-dark text-lg mb-3" />
             <p className="font-heading text-lg md:text-xl text-charcoal mb-1 leading-tight">

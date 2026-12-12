@@ -42,7 +42,7 @@ function ResearchExperience() {
         {research.map((item) => (
           <div
             key={item.title}
-            className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-8"
+            className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-8"
           >
             <div
               className={`grid gap-6 ${
@@ -87,7 +87,7 @@ function ResearchExperience() {
           </div>
         ))}
 
-        <div className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden">
+        <div className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden">
           <div className="grid md:grid-cols-[1fr_320px]">
             <div className="p-8">
               <div className="flex flex-wrap justify-between items-baseline gap-2 mb-1">

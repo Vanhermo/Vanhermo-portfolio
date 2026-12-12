@@ -61,7 +61,7 @@ function FeaturedWork({ goTo }) {
           </button>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="stagger grid md:grid-cols-3 gap-6">
           {work.map(({ visual, kind, title, summary, tags, cta, tint }) => {
             const ctaContent = (
               <>
@@ -75,7 +75,7 @@ function FeaturedWork({ goTo }) {
             return (
               <article
                 key={title}
-                className="group flex flex-col bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+                className="group flex flex-col spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
               >
                 <div className={`relative h-52 overflow-hidden bg-gradient-to-br ${tint} border-b border-charcoal/10 dark:border-charcoal/25`}>
                   {visual}

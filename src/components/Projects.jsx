@@ -80,7 +80,7 @@ function Projects() {
             delay={index * 100}
             className={project.media ? 'md:col-span-2' : ''}
           >
-            <TiltCard className="h-full bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <TiltCard className="h-full spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className={project.media ? 'grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] h-full' : 'h-full'}>
                 <div className="p-8 flex flex-col">
                   <div className="flex justify-between items-start gap-4 mb-3">

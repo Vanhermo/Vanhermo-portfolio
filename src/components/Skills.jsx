@@ -152,11 +152,11 @@ function Skills() {
         Skills
       </h2>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+      <div className="stagger grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
         {skillGroups.map(({ icon: Icon, category, items }) => (
           <div
             key={category}
-            className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-7"
+            className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-7"
           >
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-xl bg-rose/10 dark:bg-rose/20 flex items-center justify-center">
@@ -190,7 +190,7 @@ function Skills() {
         Certifications
       </h2>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div className="stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
         {earned.map((cert) => {
           const Wrapper = cert.verifyUrl ? 'a' : 'div'
           const linkProps = cert.verifyUrl
@@ -201,7 +201,7 @@ function Skills() {
             <Wrapper
               key={cert.name}
               {...linkProps}
-              className={`group flex items-center gap-5 bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-6 transition-all duration-300 ${
+              className={`group flex items-center gap-5 spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-6 transition-all duration-300 ${
                 cert.verifyUrl ? 'hover:-translate-y-1 hover:shadow-lg' : ''
               }`}
             >

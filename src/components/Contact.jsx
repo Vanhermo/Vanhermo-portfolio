@@ -90,7 +90,7 @@ function Contact() {
           )}
         </div>
 
-        <div className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-8 h-fit">
+        <div className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-8 h-fit">
           <h3 className="font-heading text-xl text-rose-dark mb-4">
             Prefer email?
           </h3>

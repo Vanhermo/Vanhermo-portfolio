@@ -1,11 +1,17 @@
 import Vanhermo from '../assets/googleEmbajador.JPG'
 import resumeFile from '../assets/Claudia_Hermosillo_Diaz_Resume.pdf'
 import { FiCpu, FiAward, FiDownload } from 'react-icons/fi'
+import Typewriter from './Typewriter'
 
 
 function Me({ goTo }) {
   return (
     <section className="relative overflow-hidden min-h-[75vh] flex items-center px-6 md:px-20 pt-28 pb-12 bg-cream">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="aurora-a absolute -top-24 right-[-10%] w-[560px] h-[560px] rounded-full bg-rose/25 blur-3xl" />
+        <div className="aurora-b absolute bottom-[-20%] right-[18%] w-[440px] h-[440px] rounded-full bg-sage/20 blur-3xl" />
+        <div className="aurora-a absolute top-[30%] left-[-12%] w-[380px] h-[380px] rounded-full bg-rose/10 blur-3xl [animation-delay:-9s]" />
+      </div>
       <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div className="relative grid md:grid-cols-2 gap-12 items-center w-full max-w-6xl mx-auto">
         <div>
@@ -17,9 +23,10 @@ function Me({ goTo }) {
             Open to 2027 internships
           </span>
 
-          <p className="font-mono text-sage text-xs md:text-sm uppercase tracking-widest mb-4">
-            Software Engineering · Cybersecurity · GPU Computing
-          </p>
+          <Typewriter
+            text="Software Engineering · Cybersecurity · GPU Computing"
+            className="font-mono text-sage text-xs md:text-sm uppercase tracking-widest mb-4"
+          />
 
           <h1 className="font-heading text-4xl md:text-5xl font-semibold leading-tight text-rose-dark">
             Claudia Vanessa

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
+import { flushSync } from 'react-dom'
 import Nav from './components/Nav'
 import Me from './components/Me'
 import Highlights from './components/Highlights'
+import TechMarquee from './components/TechMarquee'
 import FeaturedWork from './components/FeaturedWork'
 import Leadership from './components/Leadership'
 import ResearchInterests from './components/ResearchInterests'
@@ -38,11 +40,33 @@ function App() {
 
   useEffect(() => {
     function onHashChange() {
-      setActivePage(pageFromHash())
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      const next = pageFromHash()
+      const swap = () => {
+        flushSync(() => setActivePage(next))
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      // Cross-fade between pages where the browser supports View Transitions
+      if (document.startViewTransition && !reduceMotion) document.startViewTransition(swap)
+      else swap()
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  // Cursor spotlight: feed the pointer position to whichever .spotlight card
+  // is under it, as CSS variables used by the glow in index.css.
+  useEffect(() => {
+    function onPointerMove(e) {
+      if (e.pointerType !== 'mouse') return
+      const card = e.target.closest?.('.spotlight')
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`)
+    }
+    document.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => document.removeEventListener('pointermove', onPointerMove)
   }, [])
 
   useEffect(() => {
@@ -67,7 +91,8 @@ function App() {
       {activePage === 'home' && (
         <>
           <Me goTo={goTo} />
-          <Highlights />
+          <TechMarquee />
+          <Reveal><Highlights /></Reveal>
           <Reveal><FeaturedWork goTo={goTo} /></Reveal>
         </>
       )}

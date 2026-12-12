@@ -40,11 +40,11 @@ function BeyondTech() {
         When I'm Not Coding
       </h2>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="stagger grid md:grid-cols-2 gap-8">
         {items.map((item) => (
           <div
             key={item.title}
-            className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden"
+            className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl overflow-hidden"
           >
             {item.photo && (
               <img

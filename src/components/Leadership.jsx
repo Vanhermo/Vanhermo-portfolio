@@ -120,7 +120,7 @@ function Leadership() {
         Leadership &amp; Community
       </h2>
 
-      <ol className="relative max-w-4xl">
+      <ol className="stagger relative max-w-4xl">
         {/* vertical timeline line */}
         <span
           className="absolute left-[7px] md:left-[187px] top-2 bottom-2 w-px bg-charcoal/15"
@@ -141,7 +141,7 @@ function Leadership() {
               {role.period}
             </p>
 
-            <div className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-7 hover:shadow-lg transition-shadow duration-300">
+            <div className="spotlight bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-7 hover:shadow-lg transition-shadow duration-300">
               <h3 className="font-heading text-xl text-charcoal mb-1">{role.title}</h3>
               <p className="font-body text-rose-dark text-sm mb-4">{role.org}</p>
               <ul className="flex flex-col gap-2">

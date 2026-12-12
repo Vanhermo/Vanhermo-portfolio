@@ -26,7 +26,7 @@ function ResearchInterests() {
         Research Interests
       </h2>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="stagger grid md:grid-cols-3 gap-8">
         {interests.map((item) => (
           <div key={item.title} className="border-t border-charcoal/15 pt-6">
             <h3 className="font-heading text-xl text-rose-dark mb-2">

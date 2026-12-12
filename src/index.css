@@ -36,18 +36,148 @@ body {
   position: relative;
 }
 
+/* Paper-grain texture over the whole site (pointer-events: none, below modals) */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.025;
-  z-index: 1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  z-index: 45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::before,
+body:has(.dark)::before {
+  opacity: 0.07;
 }
 /* Faint dotted grid behind the hero, fading out toward the edges */
 .dot-grid {
   background-image: radial-gradient(circle, color-mix(in srgb, var(--color-charcoal) 18%, transparent) 1px, transparent 1.5px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, black 20%, transparent 75%);
+}
+
+/* ---------- Cursor spotlight on cards ---------- */
+/* App.jsx sets --mx / --my on the hovered .spotlight element */
+.spotlight {
+  position: relative;
+}
+.spotlight::before,
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* soft glow on the surface */
+.spotlight::after {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-rose) 13%, transparent),
+    transparent 65%
+  );
+}
+/* brighter rim along the border, only near the cursor */
+.spotlight::before {
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-rose) 75%, transparent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Staggered entrance for grid items ---------- */
+/* Reveal adds .is-revealed; children of .stagger then rise in one by one.
+   fill-mode "backwards" so nothing sticks after the animation (hover/tilt keep working). */
+@keyframes riseIn {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.is-revealed .stagger > * {
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.is-revealed .stagger > :nth-child(1) { animation-delay: 80ms; }
+.is-revealed .stagger > :nth-child(2) { animation-delay: 150ms; }
+.is-revealed .stagger > :nth-child(3) { animation-delay: 220ms; }
+.is-revealed .stagger > :nth-child(4) { animation-delay: 290ms; }
+.is-revealed .stagger > :nth-child(5) { animation-delay: 360ms; }
+.is-revealed .stagger > :nth-child(6) { animation-delay: 430ms; }
+.is-revealed .stagger > :nth-child(7) { animation-delay: 500ms; }
+.is-revealed .stagger > :nth-child(8) { animation-delay: 570ms; }
+.is-revealed .stagger > :nth-child(9) { animation-delay: 640ms; }
+.is-revealed .stagger > :nth-child(10) { animation-delay: 710ms; }
+.is-revealed .stagger > :nth-child(11) { animation-delay: 780ms; }
+.is-revealed .stagger > :nth-child(12) { animation-delay: 850ms; }
+
+/* ---------- Page transitions (View Transitions API) ---------- */
+::view-transition-old(root) {
+  animation: 180ms ease-in both pageOut;
+}
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both pageIn;
+}
+@keyframes pageOut {
+  to { opacity: 0; translate: 0 -8px; }
+}
+@keyframes pageIn {
+  from { opacity: 0; translate: 0 12px; }
+}
+
+/* ---------- Hero aurora ---------- */
+@keyframes auroraA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-6%, 8%) scale(1.08); }
+  66% { transform: translate(5%, -4%) scale(0.95); }
+}
+@keyframes auroraB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, 6%) scale(1.12); }
+}
+.aurora-a { animation: auroraA 22s ease-in-out infinite; }
+.aurora-b { animation: auroraB 28s ease-in-out infinite; }
+
+/* ---------- Typewriter caret ---------- */
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+.caret { animation: caretBlink 1s steps(1) infinite; }
+
+/* ---------- Tech marquee ---------- */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* ---------- Respect reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .is-revealed .stagger > *,
+  .aurora-a,
+  .aurora-b,
+  .caret,
+  .marquee-track,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
