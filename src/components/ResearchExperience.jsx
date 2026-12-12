@@ -1,6 +1,8 @@
 import researchPhoto from '../assets/research/biomolecular.jpg'
 import posterImage from '../assets/research/nextgen-poster.jpg'
+import { useState } from 'react'
 import { FiMaximize2 } from 'react-icons/fi'
+import Lightbox from './Lightbox'
 
 const posterStats = [
   { value: '1,944', label: 'RNA structures from the PDB' },
@@ -10,6 +12,7 @@ const posterStats = [
 ]
 
 function ResearchExperience() {
+  const [posterOpen, setPosterOpen] = useState(null)
   const research = [
     {
       title: 'Computational Biomolecular Research',
@@ -122,11 +125,10 @@ function ResearchExperience() {
               </div>
             </div>
 
-            <a
-              href={posterImage}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative block bg-gradient-to-br from-rose/15 to-sage/15 border-t md:border-t-0 md:border-l border-charcoal/10 dark:border-charcoal/25 p-6"
+            <button
+              type="button"
+              onClick={() => setPosterOpen(0)}
+              className="group relative block w-full text-left cursor-zoom-in bg-gradient-to-br from-rose/15 to-sage/15 border-t md:border-t-0 md:border-l border-charcoal/10 dark:border-charcoal/25 p-6"
               aria-label="Open the full research poster"
             >
               <img
@@ -138,7 +140,13 @@ function ResearchExperience() {
               <span className="absolute bottom-9 right-9 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-charcoal bg-surface/90 border border-charcoal/10 rounded-full px-3 py-1.5 shadow">
                 <FiMaximize2 /> View poster
               </span>
-            </a>
+            </button>
+            <Lightbox
+              images={[{ src: posterImage, alt: 'Research poster: Cálculo de la dimensión fractal de biomoléculas', caption: 'Fractal Dimension of RNA Molecules — Tec Science Summit 2026' }]}
+              index={posterOpen}
+              onClose={() => setPosterOpen(null)}
+              onIndex={setPosterOpen}
+            />
           </div>
         </div>
       </div>

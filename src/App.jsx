@@ -16,6 +16,16 @@ import Footer from './components/Footer'
 
 const PAGES = ['home', 'research', 'projects', 'leadership', 'skills', 'beyond', 'contact']
 
+const BASE_TITLE = 'Claudia Vanessa Hermosillo Diaz — Software Engineering & Cybersecurity'
+const PAGE_TITLES = {
+  research: 'Research',
+  projects: 'Projects',
+  leadership: 'Leadership & Community',
+  skills: 'Skills & Certifications',
+  beyond: 'Beyond Tech',
+  contact: 'Contact',
+}
+
 // Each page lives at its own URL (#/projects, #/skills, …) so links can be
 // shared, the back button works, and a refresh stays on the same page.
 function pageFromHash() {
@@ -34,6 +44,12 @@ function App() {
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[activePage]
+      ? `${PAGE_TITLES[activePage]} — Vanessa Hermosillo`
+      : BASE_TITLE
+  }, [activePage])
 
   function goTo(page) {
     if (page === activePage) {

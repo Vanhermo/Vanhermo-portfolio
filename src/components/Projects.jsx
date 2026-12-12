@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import Reveal from './Reveal'
+import Lightbox from './Lightbox'
 import TiltCard from './TiltCard'
 import LabDiagram from './LabDiagram'
 import naviaScreenshot from '../assets/projects/navia.webp'
@@ -7,6 +9,7 @@ import ftcArchitecture from '../assets/projects/ftc-architecture.webp'
 import { FiMaximize2 } from 'react-icons/fi'
 
 function Projects() {
+  const [diagramOpen, setDiagramOpen] = useState(null)
   const projects = [
     {
       title: 'Cybersecurity Home Lab',
@@ -131,14 +134,19 @@ function Projects() {
                     {project.media === 'robot-diagram' ? (
                       <div className="w-full">
                         <RobotDiagram />
-                        <a
-                          href={project.mediaLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => setDiagramOpen(0)}
                           className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-charcoal/70 hover:text-rose-dark bg-surface/85 border border-charcoal/10 rounded-full px-3 py-1.5 transition-colors"
                         >
                           <FiMaximize2 /> Full architecture diagram
-                        </a>
+                        </button>
+                        <Lightbox
+                          images={[{ src: project.mediaLink, alt: 'Full code architecture diagram of the FTC robot software', caption: 'frc6606/ftc-2024 — code architecture' }]}
+                          index={diagramOpen}
+                          onClose={() => setDiagramOpen(null)}
+                          onIndex={setDiagramOpen}
+                        />
                       </div>
                     ) : project.media === 'lab-diagram' ? (
                       <div className="w-full overflow-x-auto">

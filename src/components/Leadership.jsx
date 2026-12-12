@@ -1,8 +1,66 @@
+import { useState } from 'react'
+import { FiChevronDown } from 'react-icons/fi'
+import Lightbox from './Lightbox'
 import appsConectadas from '../assets/google/apps-conectadas.jpg'
 import sebastianSalinas from '../assets/google/sebastian-salinas.jpg'
 import carmenQuintanilla from '../assets/google/carmen-quintanilla.jpg'
 import armandCuevas from '../assets/google/armand-cuevas.jpg'
 import descubre from '../assets/google/descubre.jpg'
+
+function CertificateGallery({ certificates }) {
+  const [expanded, setExpanded] = useState(false)
+  const [openIndex, setOpenIndex] = useState(null)
+  const panelId = 'session-certificates'
+
+  return (
+    <div className="mt-6">
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-sage hover:text-rose-dark border border-charcoal/10 dark:border-charcoal/25 rounded-full px-3.5 py-1.5 transition-colors"
+      >
+        {expanded ? 'Hide' : 'View'} session certificates ({certificates.length})
+        <FiChevronDown className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} />
+      </button>
+
+      {expanded && (
+        <div id={panelId} className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+          {certificates.map((cert, i) => (
+            <button
+              key={cert.title}
+              type="button"
+              onClick={() => setOpenIndex(i)}
+              className="group block text-left cursor-zoom-in rounded-xl border border-charcoal/10 dark:border-charcoal/25 bg-cream/60 overflow-hidden hover:border-rose/50 hover:-translate-y-0.5 transition-all duration-200"
+              aria-label={`View certificate: ${cert.title}`}
+            >
+              <img
+                src={cert.image}
+                alt=""
+                loading="lazy"
+                className="w-full aspect-[1000/707] object-cover group-hover:opacity-90 transition-opacity"
+              />
+              <div className="px-2.5 py-2">
+                <p className="font-body text-[11px] leading-snug text-charcoal/80 line-clamp-2">
+                  {cert.title}
+                </p>
+                <p className="font-mono text-[10px] text-charcoal/50 mt-0.5">{cert.date}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <Lightbox
+        images={certificates.map((c) => ({ src: c.image, alt: `Certificate — ${c.title}`, caption: `${c.title} · ${c.date}` }))}
+        index={openIndex}
+        onClose={() => setOpenIndex(null)}
+        onIndex={setOpenIndex}
+      />
+    </div>
+  )
+}
 
 function Leadership() {
   const roles = [
@@ -97,38 +155,7 @@ function Leadership() {
                 ))}
               </ul>
 
-              {role.certificates && (
-                <div className="mt-6">
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-sage mb-3">
-                    {"// session certificates"}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {role.certificates.map((cert) => (
-                      <a
-                        key={cert.title}
-                        href={cert.image}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group block rounded-xl border border-charcoal/10 dark:border-charcoal/25 bg-cream/60 overflow-hidden hover:border-rose/50 hover:-translate-y-0.5 transition-all duration-200"
-                        aria-label={`View certificate: ${cert.title}`}
-                      >
-                        <img
-                          src={cert.image}
-                          alt={`Certificate — ${cert.title}`}
-                          loading="lazy"
-                          className="w-full aspect-[1000/707] object-cover group-hover:opacity-90 transition-opacity"
-                        />
-                        <div className="px-2.5 py-2">
-                          <p className="font-body text-[11px] leading-snug text-charcoal/80 line-clamp-2">
-                            {cert.title}
-                          </p>
-                          <p className="font-mono text-[10px] text-charcoal/50 mt-0.5">{cert.date}</p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+              {role.certificates && <CertificateGallery certificates={role.certificates} />}
             </div>
           </li>
         ))}
