@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-function Reveal({ children, delay = 0 }) {
+function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -23,7 +23,7 @@ function Reveal({ children, delay = 0 }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
+      className={`${className} transition-all duration-700 ease-out ${
         isVisible
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-8'

@@ -6,8 +6,8 @@ function Contact() {
 
   return (
     <section id="contact" className="px-6 md:px-20 py-24 bg-cream">
-      <p className="font-body text-sage text-sm uppercase tracking-widest mb-3">
-        Let's Talk
+      <p className="font-mono text-sage text-xs uppercase tracking-widest mb-3">
+        {"// let's talk"}
       </p>
       <h2 className="font-heading text-3xl md:text-4xl font-semibold text-charcoal mb-6">
         Get in Touch

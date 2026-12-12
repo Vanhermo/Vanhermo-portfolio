@@ -1,25 +1,46 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Nav from './components/Nav'
 import Me from './components/Me'
 import Highlights from './components/Highlights'
+import FeaturedWork from './components/FeaturedWork'
+import Leadership from './components/Leadership'
 import ResearchInterests from './components/ResearchInterests'
 import ResearchExperience from './components/ResearchExperience'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
-import TechStack from './components/TechStack'
-import Certifications from './components/Certifications'
 import BeyondTech from './components/BeyondTech'
 import Contact from './components/Contact'
 import ThemeToggle from './components/ThemeToggle'
 import Reveal from './components/Reveal'
 import Footer from './components/Footer'
 
+const PAGES = ['home', 'research', 'projects', 'leadership', 'skills', 'beyond', 'contact']
+
+// Each page lives at its own URL (#/projects, #/skills, …) so links can be
+// shared, the back button works, and a refresh stays on the same page.
+function pageFromHash() {
+  const page = window.location.hash.replace(/^#\/?/, '')
+  return PAGES.includes(page) ? page : 'home'
+}
+
 function App() {
-  const [activePage, setActivePage] = useState('home')
+  const [activePage, setActivePage] = useState(pageFromHash)
+
+  useEffect(() => {
+    function onHashChange() {
+      setActivePage(pageFromHash())
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   function goTo(page) {
-    setActivePage(page)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (page === activePage) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    window.location.hash = page === 'home' ? '' : `/${page}`
   }
 
   return (
@@ -31,6 +52,7 @@ function App() {
         <>
           <Me goTo={goTo} />
           <Highlights />
+          <Reveal><FeaturedWork goTo={goTo} /></Reveal>
         </>
       )}
 
@@ -45,11 +67,12 @@ function App() {
         <Reveal><Projects /></Reveal>
       )}
 
+      {activePage === 'leadership' && (
+        <Reveal><Leadership /></Reveal>
+      )}
+
       {activePage === 'skills' && (
-        <>
-          <Reveal><Skills /></Reveal>
-          <Reveal><TechStack /></Reveal>
-        </>
+        <Reveal><Skills /></Reveal>
       )}
 
       {activePage === 'beyond' && (
@@ -61,7 +84,6 @@ function App() {
       )}
 
       <Footer />
-
     </main>
   )
 }

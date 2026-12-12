@@ -1,127 +1,253 @@
+import {
+  FiShield,
+  FiCode,
+  FiCpu,
+  FiSmartphone,
+  FiEye,
+  FiSettings,
+  FiExternalLink,
+  FiFlag,
+  FiCoffee,
+  FiClock,
+} from 'react-icons/fi'
+import {
+  SiOpenjdk,
+  SiPython,
+  SiC,
+  SiCplusplus,
+  SiNvidia,
+  SiSwift,
+  SiMysql,
+  SiJavascript,
+  SiCisco,
+  SiGoogle,
+} from 'react-icons/si'
+import communityExpertBadge from '../assets/google-community-expert.png'
+
+const skillGroups = [
+  {
+    icon: FiShield,
+    category: 'Cybersecurity & Networking',
+    items: [
+      'Networking (TCP/IP, OSI)',
+      'IPv4/IPv6 & Subnetting',
+      'Routing & Switching',
+      'Linux & Kali Linux',
+      'Threat Detection',
+      'Network Vulnerabilities',
+      'Web & Mobile Security',
+      'CTF (Capture the Flag)',
+    ],
+  },
+  {
+    icon: FiCode,
+    category: 'Languages',
+    items: [
+      { name: 'Java', icon: SiOpenjdk },
+      { name: 'Python', icon: SiPython },
+      { name: 'C', icon: SiC },
+      { name: 'C++', icon: SiCplusplus },
+      { name: 'CUDA', icon: SiNvidia },
+      { name: 'Swift', icon: SiSwift },
+      { name: 'SQL', icon: SiMysql },
+      { name: 'JavaScript', icon: SiJavascript },
+    ],
+  },
+  {
+    icon: FiCpu,
+    category: 'Systems, GPU & Tools',
+    items: [
+      'GPU Computing (CUDA)',
+      'GPGPU Parallelization',
+      'Brownian Dynamics',
+      'Linux (Ubuntu)',
+      'UTM Virtualization',
+      'Git & GitHub',
+      'Xcode',
+    ],
+  },
+  {
+    icon: FiSmartphone,
+    category: 'Software Engineering & iOS',
+    items: [
+      'Data Structures & Algorithms',
+      'OOP',
+      'MVVM',
+      'UIKit',
+      'Combine',
+      'Mapbox SDK',
+      'Core Location',
+      'REST APIs',
+      'Laravel',
+    ],
+  },
+  {
+    icon: FiEye,
+    category: 'AI & Computer Vision',
+    items: ['Google Gemini', 'TensorFlow / TF Lite', 'MediaPipe', 'LSTM', 'Object Detection'],
+  },
+  {
+    icon: FiSettings,
+    category: 'Robotics & Controls',
+    items: ['PID / Feedforward Control', 'RoadRunner', 'MeepMeep', 'Odometry Path Planning'],
+  },
+]
+
+const earned = [
+  {
+    name: 'CCNA: Introduction to Networks',
+    issuer: 'Cisco Networking Academy',
+    date: 'Jun 2026',
+    badgeImage:
+      'https://images.credly.com/images/70d71df5-f3dc-4380-9b9d-f22513a70417/linkedin_thumb_CCNAITN__1_.png',
+    verifyUrl: 'https://www.credly.com/badges/33f48604-3015-4195-88c4-f232a070089c/public_url',
+  },
+  {
+    name: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    date: 'Jul 2026',
+    badgeImage:
+      'https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/linkedin_thumb_I2CS__1_.png',
+    verifyUrl: 'https://www.credly.com/badges/765f3596-47ea-417a-a3dc-46f4602883f0/public_url',
+  },
+  {
+    name: 'Yes SheHacks CTF',
+    issuer: 'Black Byt3 / SheHacks',
+    date: 'Nov 2026',
+    icon: FiFlag,
+  },
+  {
+    name: 'Community Expert Badge (520 pts)',
+    issuer: 'Google Student Ambassadors 2026',
+    date: 'Dec 2026',
+    badgeImage: communityExpertBadge,
+  },
+  {
+    name: 'init.g(mexico) — Web & Mobile Security',
+    issuer: 'Google',
+    date: 'Oct 2025',
+    icon: SiGoogle,
+  },
+  {
+    name: 'Java Fundamentals & Java Programming',
+    issuer: 'Oracle Academy',
+    date: 'Dec 2025',
+    icon: FiCoffee,
+  },
+]
+
+const inProgress = [
+  'CCNA II: Switching, Routing & Wireless Essentials',
+  'Cybersecurity Fundamentals',
+  'Ethical Hacker',
+]
+
 function Skills() {
-  const skillGroups = [
-    {
-      category: 'Cybersecurity & Networking',
-      items: [
-        'Technical Compliance Auditing',
-        'System Risk Assessment',
-        'Secure Routing Protocols',
-        'Routing & Switching (CCNA 1)',
-      ],
-    },
-    {
-      category: 'Programming',
-      items: ['Java', 'Python', 'C++', 'CUDA', 'Swift'],
-    },
-    {
-      category: 'Tools & Platforms',
-      items: ['Linux (Ubuntu/Jetson)', 'Git', 'TensorFlow Lite', 'Jetson SDK'],
-    },
-    {
-      category: 'Robotics & Controls',
-      items: ['RoadRunner', 'MeepMeep', 'PID/Feedforward Control', 'Odometry-Based Path Planning'],
-    },
-    {
-      category: 'Applied AI',
-      items: ['Google Gemini', 'MediaPipe', 'LSTM (TensorFlow)'],
-    },
-  ]
-
-  const certifications = [
-    'Cisco — CCNA I: Introduction to Networks',
-    'Cisco — CCNA II: Switching, Routing and Wireless Essentials (In Progress)',
-    'Cisco — Introduction to Cybersecurity',
-    'Cisco — Cybersecurity Fundamentals (In Progress)',
-    'Cisco — Ethical Hacker (In progress)',
-    'Oracle — Java Fundamentals & Java Programming',
-  ]
-  
-  const verifiedBadges = [
-    {
-      name: 'Introduction to Cybersecurity',
-      badgeImage:
-        'https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/linkedin_thumb_I2CS__1_.png',
-      verifyUrl:
-        'https://www.credly.com/badges/765f3596-47ea-417a-a3dc-46f4602883f0/public_url',
-    },
-    {
-      name: 'CCNA: Introduction to Networks',
-      badgeImage:
-        'https://images.credly.com/images/70d71df5-f3dc-4380-9b9d-f22513a70417/linkedin_thumb_CCNAITN__1_.png',
-      verifyUrl:
-        'https://www.credly.com/badges/33f48604-3015-4195-88c4-f232a070089c/public_url',
-    },
-  ]
-
   return (
     <section className="px-6 md:px-20 py-24 bg-cream">
-      <p className="font-body text-sage text-sm uppercase tracking-widest mb-3">
-        What I Work With
+      <p className="font-mono text-sage text-xs uppercase tracking-widest mb-3">
+        {'// what I work with'}
       </p>
       <h2 className="font-heading text-3xl md:text-4xl font-semibold text-charcoal mb-12">
-        Skills & Certifications
+        Skills
       </h2>
 
-      <div className="grid md:grid-cols-2 gap-12">
-        <div className="flex flex-col gap-8">
-          {skillGroups.map((group) => (
-            <div key={group.category}>
-              <h3 className="font-heading text-lg text-rose-dark mb-3">
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="font-body text-sm text-charcoal/70 dark:text-charcoal/90 bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 px-4 py-2 rounded-full"
-                  >
-                    {item}
-                  </span>
-                ))}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+        {skillGroups.map(({ icon: Icon, category, items }) => (
+          <div
+            key={category}
+            className="bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-7"
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-xl bg-rose/10 dark:bg-rose/20 flex items-center justify-center">
+                <Icon className="text-rose-dark text-lg" />
               </div>
+              <h3 className="font-heading text-lg text-charcoal">{category}</h3>
             </div>
-          ))}
-        </div>
-
-        <div>
-          <h3 className="font-heading text-lg text-rose-dark mb-3">
-            Certifications
-          </h3>
-          <ul className="flex flex-col gap-3 mb-8">
-            {certifications.map((cert) => (
-              <li
-                key={cert}
-                className="font-body text-charcoal/70 text-sm border-l-2 border-sage/40 pl-4"
-              >
-                {cert}
-              </li>
-            ))}
-          </ul>
-
-          <h4 className="font-heading text-sm text-sage uppercase tracking-widest mb-4">
-            Verified Credentials
-          </h4>
-          <div className="grid grid-cols-2 gap-4">
-            {verifiedBadges.map((badge) => (
-              <a
-                key={badge.name}
-                href={badge.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-2xl p-4 hover:-translate-y-1 hover:shadow-md transition-all duration-300"
-              >
-                <img
-                  src={badge.badgeImage}
-                  alt={`${badge.name} badge`}
-                  className="w-16 h-16 object-contain"
-                />
-                <p className="font-body text-xs text-charcoal text-center">
-                  {badge.name}
-                </p>
-              </a>
-            ))}
+            <div className="flex flex-wrap gap-2">
+              {items.map((item) => {
+                const name = typeof item === 'string' ? item : item.name
+                const ItemIcon = typeof item === 'string' ? null : item.icon
+                return (
+                  <span
+                    key={name}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-charcoal/70 dark:text-charcoal/90 bg-cream/70 border border-charcoal/10 dark:border-charcoal/25 px-3 py-1.5 rounded-full"
+                  >
+                    {ItemIcon && <ItemIcon className="text-rose-dark" />}
+                    {name}
+                  </span>
+                )
+              })}
+            </div>
           </div>
-        </div>
+        ))}
+      </div>
+
+      <p className="font-mono text-sage text-xs uppercase tracking-widest mb-3">
+        {'// verified credentials'}
+      </p>
+      <h2 className="font-heading text-3xl md:text-4xl font-semibold text-charcoal mb-12">
+        Certifications
+      </h2>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        {earned.map((cert) => {
+          const Wrapper = cert.verifyUrl ? 'a' : 'div'
+          const linkProps = cert.verifyUrl
+            ? { href: cert.verifyUrl, target: '_blank', rel: 'noopener noreferrer' }
+            : {}
+          const Icon = cert.icon ?? SiCisco
+          return (
+            <Wrapper
+              key={cert.name}
+              {...linkProps}
+              className={`group flex items-center gap-5 bg-surface/60 border border-charcoal/10 dark:border-charcoal/25 rounded-3xl p-6 transition-all duration-300 ${
+                cert.verifyUrl ? 'hover:-translate-y-1 hover:shadow-lg' : ''
+              }`}
+            >
+              {cert.badgeImage ? (
+                <img
+                  src={cert.badgeImage}
+                  alt={`${cert.name} badge`}
+                  className="w-16 h-16 object-contain shrink-0"
+                />
+              ) : (
+                <div className="w-16 h-16 shrink-0 rounded-2xl bg-rose/10 dark:bg-rose/20 flex items-center justify-center">
+                  <Icon className="text-2xl text-rose-dark" />
+                </div>
+              )}
+              <div className="min-w-0">
+                <p className="font-body text-sm font-medium text-charcoal leading-snug">
+                  {cert.name}
+                </p>
+                <p className="font-body text-xs text-charcoal/55 mt-1">{cert.issuer}</p>
+                <p className="font-mono text-[11px] text-sage mt-2 flex items-center gap-1.5">
+                  {cert.date}
+                  {cert.verifyUrl && (
+                    <>
+                      <span className="text-charcoal/30">·</span>
+                      verify <FiExternalLink className="group-hover:translate-x-0.5 transition-transform" />
+                    </>
+                  )}
+                </p>
+              </div>
+            </Wrapper>
+          )
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-charcoal/50">
+          <FiClock /> In progress
+        </span>
+        {inProgress.map((name) => (
+          <span
+            key={name}
+            className="font-body text-xs text-charcoal/70 border border-dashed border-charcoal/25 px-3 py-1.5 rounded-full"
+          >
+            Cisco — {name}
+          </span>
+        ))}
       </div>
     </section>
   )

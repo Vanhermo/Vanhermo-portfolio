@@ -6,9 +6,9 @@ function ResearchInterests() {
       'Translating physics-based simulation methods (Brownian dynamics, force-field calculations) into GPU-accelerated CUDA implementations.',
   },
   {
-    title: 'Autonomous Systems & Robotics',
+    title: 'Cybersecurity & Networking',
     description:
-      'Navigation, hardware-level optimization, and control systems for autonomous platforms — from competition robotics to research-grade edge devices.',
+      'Network fundamentals, threat detection, and hands-on security practice — from CCNA routing and switching to virtualized Kali Linux labs and CTF challenges.',
   },
   {
     title: 'Applied Computer Vision & AI',
@@ -19,8 +19,8 @@ function ResearchInterests() {
 
   return (
     <section className="px-6 md:px-20 pt-24 pb-8 bg-cream">
-      <p className="font-body text-sage text-sm uppercase tracking-widest mb-3">
-        What I'm Exploring
+      <p className="font-mono text-sage text-xs uppercase tracking-widest mb-3">
+        {"// what i'm exploring"}
       </p>
       <h2 className="font-heading text-3xl md:text-4xl font-semibold text-charcoal mb-12">
         Research Interests
