@@ -136,7 +136,7 @@ const earned = [
   {
     name: 'Community Expert Badge (520 pts)',
     issuer: 'Google Student Ambassadors 2026',
-    date: 'Dec 2026',
+    date: 'Oct 2026',
     badgeImage: communityExpertBadge,
   },
   {

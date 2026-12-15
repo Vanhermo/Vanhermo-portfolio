@@ -2,7 +2,7 @@ import { FiAward, FiStar, FiUsers, FiFeather, FiBookOpen } from 'react-icons/fi'
 
 function Highlights() {
   const stats = [
-    { icon: FiAward, value: 'Inspire Award', label: 'FTC National Championship — top Mexican team at Worlds' },
+    { icon: FiAward, value: 'CCNA ITN + SRWE', label: 'Cisco Networking Academy badges, 2026' },
     { icon: FiStar, value: 'Community Expert', label: 'Google Student Ambassador 2026, 1st generation México' },
     { icon: FiUsers, value: '320+', label: 'Dandelions mentored — ILO, EGS 6th Gen' },
     { icon: FiFeather, value: 'Silver Dandelion', label: 'EGS Leadership, top 20% of generation' },

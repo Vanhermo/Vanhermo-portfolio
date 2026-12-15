@@ -86,7 +86,7 @@ function Leadership() {
       org: 'FIRST Tech Challenge — Teams 23898 & 23897',
       period: 'Aug 2023 – Aug 2024',
       points: [
-        'Led a ~20-member team (23898) through the CENTERSTAGE season, winning the Inspire Award at the national championship and finishing as the highest-ranked Mexican team at the World Championship.',
+        'Co-led a ~20-member team (23898) through the CENTERSTAGE season as lead programmer; the team won the Inspire Award at the national championship and finished as the highest-ranked Mexican team at the World Championship.',
         'Led a 5-member team (23897) to the Toluca Regional semifinals as alliance captain, building its autonomous vision and path-following software.',
         'Mentored teammates in Java control-systems programming and debugging.',
       ],
@@ -96,7 +96,7 @@ function Leadership() {
       org: 'FIRST Robotics Competition — Team 6606',
       period: 'Aug 2022 – Aug 2024',
       points: [
-        'Led a 15-member team in the 2023–24 season, earning the Imagery Award at the Hermosillo Regional.',
+        'Led a 15-member team in the 2023–24 season; the team earned the Imagery Award at the Hermosillo Regional.',
         'Developed and debugged Java robot control software with PID and feedforward control.',
       ],
     },
