@@ -32,6 +32,7 @@ const skillGroups = [
       'Networking (TCP/IP, OSI)',
       'IPv4/IPv6 & Subnetting',
       'Routing & Switching',
+      'VLANs, Wireless LANs & Access Security',
       'Linux & Kali Linux',
       'Threat Detection',
       'Network Vulnerabilities',
@@ -103,12 +104,28 @@ const earned = [
     verifyUrl: 'https://www.credly.com/badges/33f48604-3015-4195-88c4-f232a070089c/public_url',
   },
   {
+    name: 'CCNA: Switching, Routing & Wireless Essentials',
+    issuer: 'Cisco Networking Academy',
+    date: 'Dec 2026',
+    badgeImage:
+      'https://images.credly.com/images/f4ccdba9-dd65-4349-baad-8f05df116443/linkedin_thumb_CCNASRWE__1_.png',
+    verifyUrl: 'https://www.credly.com/badges/fbce6265-7154-4f5b-bf5c-18aa11c4e838/public_url',
+  },
+  {
     name: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
     date: 'Jul 2026',
     badgeImage:
       'https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/linkedin_thumb_I2CS__1_.png',
     verifyUrl: 'https://www.credly.com/badges/765f3596-47ea-417a-a3dc-46f4602883f0/public_url',
+  },
+  {
+    name: 'English for IT: People and Quantities',
+    issuer: 'Cisco Networking Academy · OpenEDG',
+    date: 'Dec 2026',
+    badgeImage:
+      'https://images.credly.com/images/9001b50e-796a-49f2-9717-98d0eb206773/linkedin_thumb_blob',
+    verifyUrl: 'https://www.credly.com/badges/0b6cf8bb-5523-4f15-a376-25c3f8341281/public_url',
   },
   {
     name: 'Yes SheHacks CTF',
@@ -137,7 +154,6 @@ const earned = [
 ]
 
 const inProgress = [
-  'CCNA II: Switching, Routing & Wireless Essentials',
   'Cybersecurity Fundamentals',
   'Ethical Hacker',
 ]
