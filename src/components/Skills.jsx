@@ -128,36 +128,17 @@ const earned = [
     verifyUrl: 'https://www.credly.com/badges/3dbcacf5-f823-40c1-a511-cb6cedde44e9/public_url',
   },
   {
-    name: 'English for IT: People and Quantities',
+    name: 'English for IT',
     issuer: 'Cisco Networking Academy',
     date: 'Dec 2026',
     badgeImage:
       'https://images.credly.com/images/9001b50e-796a-49f2-9717-98d0eb206773/linkedin_thumb_blob',
-    verifyUrl: 'https://www.credly.com/badges/0b6cf8bb-5523-4f15-a376-25c3f8341281/public_url',
-  },
-  {
-    name: 'English for IT: Advice and Time',
-    issuer: 'Cisco Networking Academy',
-    date: 'Dec 2026',
-    badgeImage:
-      'https://images.credly.com/images/1d3340b2-71cd-4b78-a395-94c67dd462aa/linkedin_thumb_blob',
-    verifyUrl: 'https://www.credly.com/badges/bfffd3be-f7b7-4502-b033-681e377db47d/public_url',
-  },
-  {
-    name: 'English for IT: Describing and Comparing',
-    issuer: 'Cisco Networking Academy',
-    date: 'Dec 2026',
-    badgeImage:
-      'https://images.credly.com/images/234d24cb-46bc-4518-a63b-783d8d689381/linkedin_thumb_blob',
-    verifyUrl: 'https://www.credly.com/badges/d668ec68-9149-429a-8728-0b8763f9485b/public_url',
-  },
-  {
-    name: 'English for IT: Needs and Responsibilities',
-    issuer: 'Cisco Networking Academy',
-    date: 'Dec 2026',
-    badgeImage:
-      'https://images.credly.com/images/aed0f95d-0445-4c72-82fa-8d6e37dc72a7/linkedin_thumb_blob',
-    verifyUrl: 'https://www.credly.com/badges/b778d5c8-370b-4e08-91c1-d4acb538a2a4/public_url',
+    modules: [
+      { name: 'People & Quantities', verifyUrl: 'https://www.credly.com/badges/0b6cf8bb-5523-4f15-a376-25c3f8341281/public_url' },
+      { name: 'Advice & Time', verifyUrl: 'https://www.credly.com/badges/bfffd3be-f7b7-4502-b033-681e377db47d/public_url' },
+      { name: 'Describing & Comparing', verifyUrl: 'https://www.credly.com/badges/d668ec68-9149-429a-8728-0b8763f9485b/public_url' },
+      { name: 'Needs & Responsibilities', verifyUrl: 'https://www.credly.com/badges/b778d5c8-370b-4e08-91c1-d4acb538a2a4/public_url' },
+    ],
   },
   {
     name: 'Yes SheHacks CTF',
@@ -269,8 +250,31 @@ function Skills() {
                   {cert.name}
                 </p>
                 <p className="font-body text-xs text-charcoal/55 mt-1">{cert.issuer}</p>
+                {cert.modules && (
+                  <ul className="flex flex-wrap gap-1.5 mt-2">
+                    {cert.modules.map((m) => (
+                      <li key={m.name}>
+                        <a
+                          href={m.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Verify English for IT: ${m.name}`}
+                          className="inline-flex items-center gap-1 font-body text-[11px] text-charcoal/70 border border-charcoal/15 dark:border-charcoal/30 px-2 py-0.5 rounded-full hover:border-sage hover:text-sage transition-colors"
+                        >
+                          {m.name} <FiExternalLink className="text-[9px]" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <p className="font-mono text-[11px] text-sage mt-2 flex items-center gap-1.5">
                   {cert.date}
+                  {cert.modules && (
+                    <>
+                      <span className="text-charcoal/30">·</span>
+                      {cert.modules.length} modules
+                    </>
+                  )}
                   {cert.verifyUrl && (
                     <>
                       <span className="text-charcoal/30">·</span>
