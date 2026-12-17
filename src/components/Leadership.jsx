@@ -6,6 +6,7 @@ import sebastianSalinas from '../assets/google/sebastian-salinas.jpg'
 import carmenQuintanilla from '../assets/google/carmen-quintanilla.jpg'
 import armandCuevas from '../assets/google/armand-cuevas.jpg'
 import descubre from '../assets/google/descubre.jpg'
+import encuentroCierre from '../assets/google/encuentro-cierre.jpg'
 
 function CertificateGallery({ certificates }) {
   const [expanded, setExpanded] = useState(false)
@@ -79,6 +80,7 @@ function Leadership() {
         { title: 'Googler talk — Carmen Quintanilla', date: 'Oct 26, 2026', image: carmenQuintanilla },
         { title: 'Googler talk — Armand Cuevas', date: 'Nov 13, 2026', image: armandCuevas },
         { title: 'In-person workshop: Descubre lo que puedes hacer', date: 'Nov 26, 2026', image: descubre },
+        { title: 'Closing event: Encuentro de Cierre 2026', date: 'Dec 16, 2026', image: encuentroCierre },
       ],
     },
     {
