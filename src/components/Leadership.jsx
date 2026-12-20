@@ -7,6 +7,7 @@ import carmenQuintanilla from '../assets/google/carmen-quintanilla.jpg'
 import armandCuevas from '../assets/google/armand-cuevas.jpg'
 import descubre from '../assets/google/descubre.jpg'
 import encuentroCierre from '../assets/google/encuentro-cierre.jpg'
+import programaCompletado from '../assets/google/programa-completado.jpg'
 
 function CertificateGallery({ certificates }) {
   const [expanded, setExpanded] = useState(false)
@@ -22,7 +23,7 @@ function CertificateGallery({ certificates }) {
         aria-controls={panelId}
         className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-sage hover:text-rose-dark border border-charcoal/10 dark:border-charcoal/25 rounded-full px-3.5 py-1.5 transition-colors"
       >
-        {expanded ? 'Hide' : 'View'} session certificates ({certificates.length})
+        {expanded ? 'Hide' : 'View'} certificates ({certificates.length})
         <FiChevronDown className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} />
       </button>
 
@@ -68,13 +69,14 @@ function Leadership() {
     {
       title: 'Google Student Ambassador 2026',
       org: 'Google — Inaugural cohort, México',
-      period: 'Aug 2026 – present',
+      period: 'Aug – Dec 2026',
       points: [
         'Advanced to the Community Expert tier (520 points) in the first national cohort of Google Student Ambassadors.',
-        'Completed 5+ workshops and mentorship sessions with Googlers on Google Gemini workflows, Connected Apps, and applied generative AI.',
-        'Promote practical AI adoption among Tec de Monterrey students through peer knowledge sharing.',
+        'Completed the 4-month program and 5+ workshops and mentorship sessions with Googlers on Google Gemini workflows, Connected Apps, and applied generative AI.',
+        'Promoted practical AI adoption among Tec de Monterrey students through peer knowledge sharing.',
       ],
       certificates: [
+        { title: 'Program completion — first edition (Aug–Dec 2026)', date: 'Dec 2026', image: programaCompletado },
         { title: 'Google Gemini: Apps Conectadas', date: 'Oct 13, 2026', image: appsConectadas },
         { title: 'Googler talk — Sebastian Salinas', date: 'Oct 20, 2026', image: sebastianSalinas },
         { title: 'Googler talk — Carmen Quintanilla', date: 'Oct 26, 2026', image: carmenQuintanilla },

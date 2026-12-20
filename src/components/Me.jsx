@@ -39,7 +39,7 @@ function Me({ goTo }) {
             Kali Linux security labs, I build and secure systems where low-level
             performance meets real-world impact. Computer Science student at
             Tecnológico de Monterrey (Class of 2028), Cisco CCNA-trained, and a
-            Google Student Ambassador.
+            2026 Google Student Ambassador.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
@@ -86,7 +86,7 @@ function Me({ goTo }) {
 
             <div className="absolute -right-2 md:-right-4 top-8 flex items-center gap-2 bg-surface/90 backdrop-blur-md border border-charcoal/10 dark:border-charcoal/25 rounded-2xl px-3 py-2 shadow-lg">
               <FiAward className="text-rose-dark" />
-              <p className="font-body text-xs font-medium text-charcoal">Google Student Ambassador</p>
+              <p className="font-body text-xs font-medium text-charcoal">Google Student Ambassador 2026</p>
             </div>
           </div>
         </div>
